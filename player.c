@@ -1,7 +1,8 @@
 #include "player.h"
 #include "Ray.h"
-#include "debug.h"
+#include "camera.h"
 #include "raylib.h"
+#include "raymath.h"
 #include <math.h>
 
 Player newPlayer = {
@@ -12,15 +13,42 @@ Player newPlayer = {
 void drawPlayer() {
 
   newPlayer.lookAtVec =
-      (Vector2){cos(newPlayer.lookAtAngle) + newPlayer.playerCoord.x,
-                sin(newPlayer.lookAtAngle) + newPlayer.playerCoord.y};
+      (Vector2){cos(newPlayer.lookAtAngle), sin(newPlayer.lookAtAngle)};
+
+  // Create a new RayVector which starts at player positions
+  RayVector ray = {newPlayer.playerCoord,
+                   Vector2Add(newPlayer.playerCoord,
+                              Vector2Scale(newPlayer.lookAtVec, 50.f))};
 
   // Inital Player is in the middle
   DrawCircleV(newPlayer.playerCoord, 10.0f, RED);
-  DrawLineV(newPlayer.playerCoord, newPlayer.lookAtVec, DARKPURPLE);
+  drawRay(&ray);
+
+  // Draw camera plane here
+  /*RayVector planeUp = {
+      ray.startPosition,
+      Vector2Scale(
+          Vector2Add(ray.endPosition, {newPlayer.lookAtAngle.x + (3 * PI / 2),
+                                       newPlayer.lookAtAngle.y + (3 * PI / 2)}),
+          50)};*/
+
+  Vector2 playStartVec = Vector2Add(
+      ray.endPosition,
+      Vector2Scale((Vector2){cos(newPlayer.lookAtAngle + (3 * PI / 2)),
+                             sin(newPlayer.lookAtAngle + (3 * PI / 2))},
+                   -50));
+
+  Vector2 playEndVec = Vector2Add(
+      ray.endPosition,
+      Vector2Scale((Vector2){cos(newPlayer.lookAtAngle + (3 * PI / 2)),
+                             sin(newPlayer.lookAtAngle + (3 * PI / 2))},
+                   50));
+
+  RayVector planeUp = {playStartVec, playEndVec};
+  // drawRay(&planeUp);
+  drawCamera(&newPlayer.lookAtAngle, &newPlayer.playerCoord);
 
   movePlayer();
-  drawDebugPlayer(&newPlayer);
 }
 
 void movePlayer() {

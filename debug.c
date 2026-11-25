@@ -1,5 +1,4 @@
 #include "debug.h"
-#include "Ray.h"
 #include "player.h"
 #include "raylib.h"
 void drawDebugMap() {}
@@ -20,4 +19,11 @@ void drawDebugPlayer(Player *newPlayer) {
 
   DrawText(TextFormat("Player COL_NO: %d", getColNum(newPlayer->playerCoord)),
            10, 75, 20, RED);
+}
+
+void drawDebugRay(RayVector *newRay) {
+  DrawText(TextFormat("Ray StartPosi:%f", newRay->startPosition), 10, 10, 15,
+           RED);
+  DrawText(TextFormat("Ray endPosition:%f", newRay->endPosition), 10, 25, 15,
+           RED);
 }
