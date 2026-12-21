@@ -13,7 +13,7 @@ struct PLAYER {
 
 typedef struct PLAYER Player;
 
-void drawPlayer();
-void movePlayer();
+void drawPlayer(Player *newPlayer);
+void movePlayer(Player *newPlayer);
 
 #endif

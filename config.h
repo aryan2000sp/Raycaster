@@ -7,5 +7,5 @@
 #define TILE_COL 8
 
 // Camera plane and fov
-#define DIRECTION_SCALE 50
+#define DIRECTION_SCALE 90
 #define CAMERA_PLANE_SCALE 40
