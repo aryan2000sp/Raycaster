@@ -17,5 +17,5 @@
 // Function prototype so other files know this function exists
 void drawDebugMap();
 void drawDebugPlayer(Player *newPlayer);
-void drawDebugRay(RayVector *newPlayer);
+void drawDebugRay();
 #endif

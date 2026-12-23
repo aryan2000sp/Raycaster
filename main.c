@@ -5,7 +5,7 @@
 #include "raylib.h"
 #include "world.h"
 
-Player newPlayer = {{SCREEN_WIDTH / 4.0f, SCREEN_HEIGHT / 2.0f + 15.0f}, 0};
+Player newPlayer = {{325, 325}, 0};
 GameCamera newCamera;
 int main() {
   // const int screenWidth = 800;
